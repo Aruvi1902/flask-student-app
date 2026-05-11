@@ -26,8 +26,16 @@ def square(number):
     result = number * number 
     return f'Square is {result}' 
 
+@app.route('/round/<int:number>')
+def round(number):
+ result = number ** 3
+ return f'round is {result}'
 
-if_name_=="_main_"
-app.run(debug=True)
+@app.route('/greet/<name>/<int:age>')
+def greet(name, age):
+ return f'Hi {name}! You are {age} years old.'
+
+if __name__=="__main__":
+ app.run(debug=True)
 
     
